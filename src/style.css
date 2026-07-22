@@ -1,0 +1,543 @@
+/* ==========================================================================
+   1. TOKENS DE DISEÑO
+   ========================================================================== */
+:root {
+  --bg-main: #0b0f19;
+  --bg-card: #131a2c;
+  --bg-card-hover: #16203a;
+  --border: #22314d;
+  --border-soft: #1a2540;
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.1);
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  --accent-green: #4ade80;
+  --accent-green-soft: rgba(74, 222, 128, 0.12);
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --max-width: 1000px;
+  --radius: 12px;
+}
+
+/* ==========================================================================
+   2. RESET Y BASE
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   3. NAVEGACIÓN
+   ========================================================================== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(11, 15, 25, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nav-logo {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.nav-logo span {
+  color: var(--text-dim);
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    gap: 14px;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+  }
+}
+
+/* ==========================================================================
+   4. HERO
+   ========================================================================== */
+.hero {
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 60px 20px;
+  background: radial-gradient(circle at center, #1e293b 0%, var(--bg-main) 70%);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-green);
+  letter-spacing: 0.05em;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hero h1 span {
+  color: var(--accent);
+  text-shadow: 0 0 30px var(--accent-glow);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 16px 0 24px 0;
+}
+
+/* --- Consola interactiva (elemento de firma) --- */
+.live-console {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 90%;
+  max-width: 700px;
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  text-align: left;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  margin-top: 12px;
+}
+
+.console-header {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.r { background: #ef4444; }
+.dot.y { background: #eab308; }
+.dot.g { background: #22c55e; }
+
+.console-line {
+  margin: 5px 0;
+  font-size: 0.92rem;
+}
+
+.c-prompt {
+  color: var(--accent-green);
+}
+
+.c-output {
+  color: var(--text-main);
+}
+
+.c-check {
+  color: var(--accent-green);
+}
+
+.console-result {
+  color: var(--accent);
+}
+
+.c-cursor {
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.scroll-cue {
+  margin-top: 40px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   5. CONTENEDOR Y TÍTULOS DE SECCIÓN
+   ========================================================================== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 90px 20px;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-green);
+  margin-bottom: 10px;
+}
+
+.section-eyebrow::before {
+  content: '$ ';
+  color: var(--text-dim);
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  border-left: 4px solid var(--accent);
+  padding-left: 14px;
+  margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   6. GRILLA DE HABILIDADES
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.skill-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.skill-command {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.skill-title {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.skill-list li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  padding: 3px 0;
+  position: relative;
+  padding-left: 16px;
+}
+
+.skill-list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   7. PROYECTOS (CASOS DE ESTUDIO)
+   ========================================================================== */
+.showcase-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 28px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.showcase-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.showcase-command {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+}
+
+.badge-row {
+  margin-bottom: 14px;
+}
+
+.badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.showcase-title {
+  font-size: 1.4rem;
+  margin: 10px 0 12px 0;
+  color: var(--text-main);
+}
+
+.showcase-description {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.showcase-challenge {
+  background: var(--accent-green-soft);
+  border-left: 3px solid var(--accent-green);
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.challenge-icon {
+  flex-shrink: 0;
+}
+
+.showcase-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.showcase-metrics li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.showcase-links {
+  margin-top: 4px;
+}
+
+.showcase-link {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.showcase-link:hover,
+.showcase-link:focus-visible {
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   8. EXPERIENCIA Y EDUCACIÓN (TIMELINE)
+   ========================================================================== */
+.timeline-entry {
+  border-left: 2px solid var(--border);
+  padding: 4px 0 28px 24px;
+  position: relative;
+}
+
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-main);
+  border: 2px solid var(--accent);
+}
+
+.timeline-entry:last-child {
+  padding-bottom: 4px;
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.timeline-role {
+  font-size: 1.15rem;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.timeline-org {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.timeline-description {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   9. FOOTER / CONTACTO
+   ========================================================================== */
+.footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 70px 20px 40px;
+  text-align: center;
+}
+
+.footer-command {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-green);
+  margin-bottom: 16px;
+}
+
+.footer-title {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  margin-bottom: 14px;
+}
+
+.footer-subtitle {
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 32px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.footer-copyright {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   10. ANIMACIÓN DE REVELADO AL SCROLL
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

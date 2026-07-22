@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <meta name="description" content="Portafolio de Karol — desarrollo full stack, IoT, videojuegos con Phaser y machine learning aplicado." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+</head>
+<body>
+
+    <!-- ============ NAVEGACIÓN ============ -->
+    <nav class="nav">
+        <span class="nav-logo">kd<span>.dev</span></span>
+        <div class="nav-links">
+            <a href="#stack">Stack</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+        
+        <p>Ingeniero de Software especializado en Sistemas Distribuidos, Ecosistemas Móviles y Arquitecturas de Alta Concurrencia.</p>
+
+        <!-- Elemento de firma: consola web interactiva real -->
+        <div class="live-console">
+            <div class="console-header">
+                <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            </div>
+            <div class="console-line"><span class="c-prompt">guest@kd:~$</span> <span class="c-output">fetch --skills</span></div>
+            <div id="skills-output" class="console-line" style="color: var(--accent);">Cargando habilidades del núcleo...</div>
+        </div>
+
+        <p class="scroll-cue">↓ scroll para ver el stack completo y los proyectos</p>
+    </section>
+
+    <main>
+        <!-- ============ STACK TÉCNICO ============ -->
+        <section id="stack" class="container reveal">
+            <p class="section-eyebrow">cat stack.json</p>
+            <h2 class="section-title">Stack técnico</h2>
+            <div id="skills-grid" class="skills-grid"></div>
+        </section>
+
+        <!-- ============ PROYECTOS ============ -->
+        <section id="proyectos" class="container reveal">
+            <p class="section-eyebrow">ls proyectos/</p>
+            <h2 class="section-title">Casos de estudio destacados</h2>
+            <div id="projects-list"></div>
+        </section>
+
+        <!-- ============ EXPERIENCIA ============ -->
+        <section id="experiencia" class="container reveal">
+            <p class="section-eyebrow">cat experiencia.log</p>
+            <h2 class="section-title">Experiencia profesional</h2>
+            <div id="experience-list"></div>
+        </section>
+
+        <!-- ============ EDUCACIÓN ============ -->
+        <section id="educacion" class="container reveal">
+            <p class="section-eyebrow">cat educacion.log</p>
+            <h2 class="section-title">Formación académica</h2>
+            <div id="education-list"></div>
+        </section>
+    </main>
+
+    <!-- ============ CONTACTO ============ -->
+    <footer id="contacto" class="footer reveal">
+        <p class="footer-command">$ echo $CONTACTO</p>
+        <h2 class="footer-title">Construyamos algo juntos</h2>
+        <p class="footer-subtitle">
+            Abierto a oportunidades de prácticas profesionales y puestos junior en desarrollo de software.
+        </p>
+        <div class="footer-links">
+            <a class="footer-link" href="mailto:kmtz20056@gmail.com">✉ Email</a>
+            <a class="footer-link" href="https://www.linkedin.com/in/karol-mart%C3%ADnez-2ab028419/" target="_blank" rel="noopener noreferrer">in LinkedIn</a>
+            <a class="footer-link" href="https://github.com/codehred" target="_blank" rel="noopener noreferrer">⌥ GitHub</a>
+        </div>
+        <p class="footer-copyright">© 2026 — construido con TypeScript + Vite</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
