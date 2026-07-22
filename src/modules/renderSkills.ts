@@ -1,10 +1,11 @@
-import { skillCategories } from '../data/skills';
+import { getSkillCategories } from '../data/skills';
+import { getCurrentLanguage } from './i18n';
 
 export function renderSkills(containerId: string): void {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  container.innerHTML = skillCategories
+  container.innerHTML = getSkillCategories(getCurrentLanguage())
     .map(
       (category) => `
       <article class="skill-card">

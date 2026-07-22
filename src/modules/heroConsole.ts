@@ -1,7 +1,10 @@
-import { heroTechStack } from '../data/heroStack';
+import { getHeroTechStack } from '../data/heroStack';
+import { getCurrentLanguage } from './i18n';
 
 const LINE_DELAY_MS = 380;
 const START_DELAY_MS = 900;
+
+let activeTimeouts: number[] = [];
 
 /**
  * Simula una terminal "escribiendo" el stack técnico línea por línea.
@@ -10,31 +13,39 @@ const START_DELAY_MS = 900;
  * antes de leer una sola palabra de descripción.
  */
 export function initHeroConsole(): void {
+  activeTimeouts.forEach((id) => window.clearTimeout(id));
+  activeTimeouts = [];
+
   const outputElement = document.getElementById('skills-output');
   if (!outputElement) return;
 
   outputElement.innerHTML = '';
 
-  window.setTimeout(() => {
+  const initialTimeoutId = window.setTimeout(() => {
     outputElement.textContent = '';
     let delay = 0;
 
-    heroTechStack.forEach(({ label }) => {
-      window.setTimeout(() => {
+    getHeroTechStack(getCurrentLanguage()).forEach(({ label }) => {
+      const lineTimeoutId = window.setTimeout(() => {
         const line = document.createElement('div');
         line.className = 'console-line console-result';
         line.innerHTML = `<span class="c-check">✔</span> ${label}`;
         outputElement.appendChild(line);
       }, delay);
 
+      activeTimeouts.push(lineTimeoutId);
       delay += LINE_DELAY_MS;
     });
 
-    window.setTimeout(() => {
+    const cursorTimeoutId = window.setTimeout(() => {
       const cursor = document.createElement('div');
       cursor.className = 'console-line c-cursor-line';
       cursor.innerHTML = `<span class="c-prompt">guest@karol:~$</span> <span class="c-cursor">▌</span>`;
       outputElement.appendChild(cursor);
     }, delay);
+
+    activeTimeouts.push(cursorTimeoutId);
   }, START_DELAY_MS);
+
+  activeTimeouts.push(initialTimeoutId);
 }

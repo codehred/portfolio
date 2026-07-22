@@ -1,4 +1,5 @@
-import { projects } from '../data/projects';
+import { getProjects } from '../data/projects';
+import { getCurrentLanguage, getText } from './i18n';
 
 function escapeHtml(text: string): string {
   const div = document.createElement('div');
@@ -10,7 +11,7 @@ export function renderProjects(containerId: string): void {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  container.innerHTML = projects
+  container.innerHTML = getProjects(getCurrentLanguage())
     .map(
       (project) => `
       <article class="showcase-card">
@@ -25,7 +26,7 @@ export function renderProjects(containerId: string): void {
 
         <p class="showcase-challenge">
           <span class="challenge-icon">💡</span>
-          <span><strong>Reto de ingeniería resuelto:</strong> ${escapeHtml(project.challenge)}</span>
+          <span><strong>${escapeHtml(getText('projects.challengeLabel'))}</strong> ${escapeHtml(project.challenge)}</span>
         </p>
 
         ${

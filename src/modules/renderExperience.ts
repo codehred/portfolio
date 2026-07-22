@@ -1,11 +1,12 @@
-import { experience } from '../data/experience';
-import { education } from '../data/education';
+import { getExperience } from '../data/experience';
+import { getEducation } from '../data/education';
+import { getCurrentLanguage } from './i18n';
 
 export function renderExperience(containerId: string): void {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  container.innerHTML = experience
+  container.innerHTML = getExperience(getCurrentLanguage())
     .map(
       (entry) => `
       <div class="timeline-entry">
@@ -23,7 +24,7 @@ export function renderEducation(containerId: string): void {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  container.innerHTML = education
+  container.innerHTML = getEducation(getCurrentLanguage())
     .map(
       (entry) => `
       <div class="timeline-entry">

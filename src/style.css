@@ -101,6 +101,30 @@ ul {
   color: var(--text-dim);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lang-switch {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-switch:hover,
+.lang-switch:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .nav-links {
   display: flex;
   gap: 24px;
